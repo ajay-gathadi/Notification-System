@@ -1,3 +1,5 @@
+package processors;
+
 public class VideoProcessor extends MediaProcessor{
     private int duration;
     private int frameRate;

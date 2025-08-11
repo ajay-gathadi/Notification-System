@@ -1,3 +1,5 @@
+package processors;
+
 public class AudioProcessor extends MediaProcessor{
     private int duration;
     private int bitRate;

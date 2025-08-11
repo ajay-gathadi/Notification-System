@@ -1,3 +1,5 @@
+package processors;
+
 public class ImageProcessor extends MediaProcessor{
     private int width, height;
 

@@ -1,4 +1,6 @@
-abstract class MediaProcessor {
+package processors;
+
+public abstract class MediaProcessor {
     protected String fileName;
     protected long fileSize;
 
