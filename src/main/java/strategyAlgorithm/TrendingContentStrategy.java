@@ -7,7 +7,7 @@ import java.util.Map;
 public class TrendingContentStrategy implements RecommendationStrategy{
     private Map<String, Integer> trendingScores;
 
-    public TrendingContentStrategy(Map<String, Integer> trendingScores) {
+    public TrendingContentStrategy() {
         this.trendingScores = trendingScores;
         intializeTrendingData();
     }
