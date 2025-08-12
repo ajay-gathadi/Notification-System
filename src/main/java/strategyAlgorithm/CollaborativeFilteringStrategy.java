@@ -40,7 +40,7 @@ public class CollaborativeFilteringStrategy implements RecommendationStrategy{
     }
 
     private Collection<String> getPopularContentForUser(String userId) {
-        return Arrays.asList("recommended_post_" + userId + "shared_interest_content");
+        return List.of("recommended_post_" + userId + "shared_interest_content");
     }
 
     @Override
