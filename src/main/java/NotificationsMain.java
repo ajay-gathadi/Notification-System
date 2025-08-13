@@ -3,6 +3,7 @@ import notificationEvents.UserActivityStream;
 import notificationHandler.NotificationHandler;
 import processors.MediaProcessor;
 import processors.MediaProcessorFactory;
+import strategyAlgorithm.ContentRecommendationEngine;
 
 import java.util.Arrays;
 import java.util.HashMap;
@@ -20,10 +21,43 @@ public class NotificationsMain {
         demonstrateFactoryPattern();
 
         System.out.println("\n----- STRATEGY PATTERN : Flexible Recommendation Engine -----");
-//        demonstrateStrategyPattern();
+        demonstrateStrategyPattern();
 
         System.out.println("\n----- PATTERNS INTEGRATION : Complete Social Media System -----");
-//        demonstratePatternsIntegration();
+        demonstratePatternsIntegration();
+    }
+
+    private static void demonstrateStrategyPattern() {
+        ContentRecommendationEngine engine = new ContentRecommendationEngine();
+
+        String userId = "user123";
+        List<String> userHistory = Arrays.asList("watched_tutorial", "liked_tech_post");
+        Map<String, Object> context = new HashMap<>();
+
+        System.out.println("===== Manual Strategy =====");
+
+        engine.setStrategy("TRENDING");
+        engine.getRecommendations(userId, userHistory, context);
+
+        engine.setStrategy("PERSONALIZED");
+        engine.getRecommendations(userId, userHistory, context);
+
+        engine.setStrategy("COLLABORATIVE");
+        engine.getRecommendations(userId, userHistory, context);
+
+        System.out.println("\n===== Contextual Strategy =====");
+
+        context.put("isNewUser", true);
+        context.put("timeOfDay", "morning");
+        engine.getContextualRecommendations(userId, userHistory, context);
+
+        context.put("isNewUser", false);
+        context.put("userEngagement", 90);
+        engine.getContextualRecommendations(userId, userHistory, context);
+
+        context.put("userEngagement", 30);
+        engine.getContextualRecommendations(userId, userHistory, context);
+
     }
 
     private static void demonstrateFactoryPattern() {
