@@ -27,6 +27,34 @@ public class NotificationsMain {
         demonstratePatternsIntegration();
     }
 
+    private static void demonstratePatternsIntegration() {
+        System.out.println("\n----- PATTERNS INTEGRATION : Complete Social Media System -----");
+        System.out.println("Creating integrated social media system...");
+
+        UserActivityStream user = new UserActivityStream("creator001", "content_creator");
+        NotificationHandler notificationHandler = new NotificationHandler("system_001", "IN_APP");
+        user.addObserver(notificationHandler);
+
+        ContentRecommendationEngine recommendationEngine = new ContentRecommendationEngine();
+
+        Map<String, Object> videoMetadata = createVideoMetaData(120, 24);
+        MediaProcessor videoProcessor = MediaProcessorFactory.createMediaProcessor("new_content.mp4", 80000000, videoMetadata);
+
+        System.out.println("\n===== Complete Workflow =====");
+
+        videoProcessor.process();
+        user.createPost("Just uploaded an amazing new video!");
+
+        Map<String, Object> context = new HashMap<>();
+        context.put("isNewUser", false);
+        context.put("userEngagement", 75);
+
+        List<String> recommendations = recommendationEngine.getContextualRecommendations("viewer001", Arrays.asList("previous_video", "liked_post"), context);
+
+        System.out.println("----------------------------------------------------------------");
+        System.out.println("SYSTEM INTEGRATION COMPLETE - ALL PATTERNS WORKING TOGETHER! :)!");
+    }
+
     private static void demonstrateStrategyPattern() {
         ContentRecommendationEngine engine = new ContentRecommendationEngine();
 
