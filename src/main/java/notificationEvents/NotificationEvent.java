@@ -1,3 +1,6 @@
+package notificationEvents;
+
+import java.util.HashMap;
 import java.util.Map;
 
 public class NotificationEvent {
@@ -14,7 +17,7 @@ public class NotificationEvent {
         this.targetUserId = targetUserId;
         this.content = content;
         this.timestamp = System.currentTimeMillis();
-        this.metadata = metadata;
+        this.metadata = new HashMap<>();
     }
 
     public String getEventType() {

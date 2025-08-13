@@ -1,3 +1,5 @@
+package notificationEvents;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.locks.ReentrantLock;
@@ -20,7 +22,7 @@ public class UserActivityStream implements Subject{
         try{
             if(!observerList.contains(observer)){
                 observerList.add(observer);
-                System.out.println("Observer " + observer.getObserverId() + " now following " + username);
+                System.out.println("notificationEvents.Observer " + observer.getObserverId() + " now following " + username);
             }
         } finally {
             observerLock.unlock();
@@ -32,7 +34,7 @@ public class UserActivityStream implements Subject{
         observerLock.lock();
         try{
             observerList.remove(observer);
-            System.out.println("Observer " + observer.getObserverId() + " has unfollowed " + username);
+            System.out.println("notificationEvents.Observer " + observer.getObserverId() + " has unfollowed " + username);
         } finally {
             observerLock.unlock();
         }

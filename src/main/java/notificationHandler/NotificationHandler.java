@@ -1,4 +1,9 @@
-public class NotificationHandler implements Observer{
+package notificationHandler;
+
+import notificationEvents.NotificationEvent;
+import notificationEvents.Observer;
+
+public class NotificationHandler implements Observer {
     private String handlerId;
     private String handlerType;
     private boolean isEnabled;
@@ -14,7 +19,7 @@ public class NotificationHandler implements Observer{
         if(!isEnabled) return;
 
         switch (handlerType){
-            case "PUBLISH_NOTIFICATION":
+            case "PUSH":
                 handlePushNotification(event);
                 break;
 

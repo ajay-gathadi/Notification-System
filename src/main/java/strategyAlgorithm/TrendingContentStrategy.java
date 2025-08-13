@@ -1,6 +1,7 @@
 package strategyAlgorithm;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -8,7 +9,7 @@ public class TrendingContentStrategy implements RecommendationStrategy{
     private Map<String, Integer> trendingScores;
 
     public TrendingContentStrategy() {
-        this.trendingScores = trendingScores;
+        this.trendingScores = new HashMap<>();
         intializeTrendingData();
     }
 
