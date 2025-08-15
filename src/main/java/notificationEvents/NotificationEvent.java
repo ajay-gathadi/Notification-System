@@ -4,12 +4,12 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class NotificationEvent {
-    private String eventType;
-    private String sourceUserId;
-    private String targetUserId;
-    private String content;
-    private Long timestamp;
-    private Map<String, Object> metadata;
+    private final String eventType;
+    private final String sourceUserId;
+    private final String targetUserId;
+    private final String content;
+    private final Long timestamp;
+    private final Map<String, Object> metadata;
 
     public NotificationEvent(String eventType, String sourceUserId, String targetUserId, String content) {
         this.eventType = eventType;
